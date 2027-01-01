@@ -2073,7 +2073,14 @@
 
         async function deleteMatch(matchId) {
             if (!matchId) return;
-            if (!confirm("Opravdu smazat tento zápas? Statistiky hráče se automaticky přepočítají.")) return;
+            const ok = await window.appConfirm({
+                title: "Smazat zápas?",
+                message: "Statistiky hráče se po smazání automaticky přepočítají.",
+                confirmText: "Smazat",
+                cancelText: "Zrušit",
+                danger: true
+            });
+            if (!ok) return;
 
             await fetch(`/api/matches/${encodeURIComponent(matchId)}`, { method: 'DELETE' });
             if (activeModalMatchId === matchId) closeMatchDetail();
@@ -2082,7 +2089,14 @@
 
         async function deleteTraining(trainingId) {
             if (!trainingId) return;
-            if (!confirm("Opravdu smazat tento trénink? Rekordy se automaticky přepočítají.")) return;
+            const ok = await window.appConfirm({
+                title: "Smazat trénink?",
+                message: "Osobní rekordy se po smazání automaticky přepočítají.",
+                confirmText: "Smazat",
+                cancelText: "Zrušit",
+                danger: true
+            });
+            if (!ok) return;
 
             await fetch(`/api/trainings/${encodeURIComponent(trainingId)}`, { method: 'DELETE' });
             if (activeModalTrainingId === trainingId) closeTrainingDetail();
